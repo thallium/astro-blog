@@ -20,7 +20,7 @@ curl -sSL https://get.haskellstack.org/ | sh
 ```sh
 git clone --recursive https://github.com/kmonad/kmonad.git
 cd kmonad/
-open c_src/mac/Karabiner-DriverKit-VirtualHIDDevice/dist/Karabiner-DriverKit-VirtualHIDDevice-3.1.0.pkg
+open c_src/mac/Karabiner-DriverKit-VirtualHIDDevice/dist/Karabiner-DriverKit-VirtualHIDDevice-5.0.0.pkg
 ```
 
 After installing the package:
@@ -29,6 +29,8 @@ After installing the package:
 ```sh
 /Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager activate
 ```
+
+Use the [Launch Agent Property List (plist file)](https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/blob/v5.0.0/files/LaunchDaemons/org.pqrs.service.daemon.Karabiner-VirtualHIDDevice-Daemon.plist) to start the daemon automatically at login.
 
 ### Building and installing KMonad
 
@@ -64,6 +66,10 @@ Remember to change the path of KMonad and config file.
     <string>/tmp/kmonad.stderr</string>
   </dict>
 </plist>
+```
+
+```sh
+sudo launchctl bootstrap system /Library/LaunchDaemons/local.kmonad.plist
 ```
 
 macOS should be able to load the start KMonad on startup.
